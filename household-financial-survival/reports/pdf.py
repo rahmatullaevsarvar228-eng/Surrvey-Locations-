@@ -20,7 +20,7 @@ from reportlab.platypus import (KeepTogether, Paragraph, SimpleDocTemplate,
 from core import calculations as calc
 from core.debt import amortize
 from core.strategies import compare_strategies, run_scenarios
-from ui.formatting import (display, insights, loan_name, money, percent,
+from shared.formatting import (display, insights, loan_name, money, percent,
                            scenario_description, strategy_rows, summary_rows)
 
 FONTS = Path(__file__).resolve().parents[1] / "assets" / "fonts"

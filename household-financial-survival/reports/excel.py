@@ -15,7 +15,7 @@ from core import calculations as calc
 from core.debt import amortize
 from core.models import HORIZON_MONTHS
 from core.strategies import compare_strategies, run_scenarios
-from ui.formatting import (insights, loan_name, month_rows, scenario_description,
+from shared.formatting import (insights, loan_name, month_rows, scenario_description,
                            strategy_rows, summary_rows)
 
 SHEETS = ["Household Profile", "Income & Expenses", "Loans", "Monthly Simulation",
