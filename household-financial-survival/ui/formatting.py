@@ -32,7 +32,7 @@ def summary_rows(s: Summary, tr) -> list[tuple[str, float | int | str]]:
         (tr("max_deficit"), round(s.max_deficit)),
         (tr("total_deficit"), round(s.total_deficit)),
         (tr("months_deficit"), s.months_with_deficit),
-        (tr("first_deficit"), s.first_deficit_month or "—"),
+        (tr("first_deficit"), s.first_deficit_month or tr("none")),
         (tr("remaining_debt"), round(s.remaining_debt)),
         (tr("initial_recovery"), recovery(s.initial_recovery, tr, base)),
         (tr("reserve_recovery"), recovery(s.reserve_recovery, tr, base)),
@@ -55,7 +55,7 @@ def strategy_rows(o, tr) -> list[tuple[str, float | int | str]]:
         (tr("remaining_debt"), round(s.remaining_debt)),
         (tr("savings_end"), round(s.total_savings_end)),
         (tr("coverage_end"), percent(s.total_coverage, tr)),
-        (tr("payoff_period"), s.payoff_months if s.payoff_months is not None else "—"),
+        (tr("payoff_period"), s.payoff_months if s.payoff_months is not None else tr("none")),
     ]
 
 

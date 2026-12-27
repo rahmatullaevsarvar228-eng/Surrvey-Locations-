@@ -1,4 +1,4 @@
-"""Household Financial Survival — run with: streamlit run app.py"""
+"""Household Financial Survival. Run with: streamlit run app.py"""
 from pathlib import Path
 
 import streamlit as st
@@ -7,19 +7,11 @@ from ui import dashboard, household, reports, strategy_comparison, stress_testin
 from ui.common import init_state, tr
 from ui.i18n import LANGUAGES, translate
 
-st.set_page_config(page_title="Household Financial Survival", page_icon="🛟",
+st.set_page_config(page_title="Household Financial Survival", page_icon=":material/savings:",
                    layout="wide")
 
 
 def settings_page() -> None:
-    st.radio(tr("language"), list(LANGUAGES), key="w_lang_settings",
-             format_func=LANGUAGES.get, horizontal=True,
-             index=list(LANGUAGES).index(st.session_state.lang),
-             on_change=lambda: st.session_state.update(
-                 lang=st.session_state.w_lang_settings,
-                 w_lang=st.session_state.w_lang_settings))
-    st.caption(tr("currency_note"))
-    st.divider()
     sure = st.checkbox(tr("clear_confirm"), key="w_clear")
     if st.button(tr("clear_all"), disabled=not sure):
         lang = st.session_state.lang
@@ -47,7 +39,7 @@ def main() -> None:
     st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
 
     with st.sidebar:
-        st.markdown(f"### 🛟 {tr('app_title')}")
+        st.markdown(f"### {tr('app_title')}")
         if "w_lang" not in st.session_state:
             st.session_state.w_lang = st.session_state.lang
         st.radio("Language / Язык", list(LANGUAGES), format_func=LANGUAGES.get,

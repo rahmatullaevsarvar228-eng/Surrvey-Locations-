@@ -85,7 +85,7 @@ def build_excel(h, shock, cash_buffer, tr, profile: dict) -> bytes:
         "total_interest", "balance_12", "payoff_period")], loans)
 
     header, rows = None, []
-    runs = [(r, "—") for r, _ in results] + [(o.result, tr(o.strategy)) for o in outcomes]
+    runs = [(r, tr("no_early")) for r, _ in results] + [(o.result, tr(o.strategy)) for o in outcomes]
     for result, strategy in runs:
         for record in month_rows(result, tr):
             header = header or [tr("scenario"), tr("strategy")] + list(record)

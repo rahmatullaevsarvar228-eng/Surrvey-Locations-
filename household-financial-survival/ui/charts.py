@@ -1,6 +1,8 @@
 """Plotly figures."""
 from __future__ import annotations
 
+import textwrap
+
 import plotly.graph_objects as go
 
 from core.debt import amortize
@@ -87,15 +89,22 @@ def full_schedule(h, tr) -> go.Figure:
 
 
 def scenario_comparison(results, tr) -> go.Figure:
+    """Horizontal bars: long labels stay readable on a narrow screen."""
     fig = go.Figure()
-    labels = [tr("cash_end"), tr("min_cash"), tr("total_deficit"), tr("remaining_debt")]
+    labels = [textwrap.fill(tr(key), 16).replace("\n", "<br>")
+              for key in ("cash_end", "min_cash", "total_deficit", "remaining_debt")]
     for r, s in results:
         code = r.scenario.code
         fig.add_trace(go.Bar(
-            x=labels, y=[s.cash_end, s.min_cash, s.total_deficit, s.remaining_debt],
-            name=tr(f"scn_{code}"), marker_color=COLORS[code], hovertemplate=HOVER))
-    fig.update_layout(barmode="group")
-    return _layout(fig, tr("ch_compare"), tr, x_title=False)
+            y=labels, x=[s.cash_end, s.min_cash, s.total_deficit, s.remaining_debt],
+            orientation="h", name=tr(f"scn_{code}"), marker_color=COLORS[code],
+            hovertemplate="%{x:,.0f}"))
+    fig = _layout(fig, tr("ch_compare"), tr, x_title=False)
+    fig.update_layout(barmode="group", hovermode="y unified", height=420,
+                      yaxis_title=None, xaxis_title=tr("uzs"))
+    fig.update_yaxes(autorange="reversed", tickformat=None)
+    fig.update_xaxes(tickformat="~s")
+    return fig
 
 
 def savings_recovery(result, tr) -> go.Figure:

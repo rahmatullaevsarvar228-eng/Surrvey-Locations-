@@ -10,7 +10,6 @@ from .common import cash_buffer, data, ready_household, shock, tr
 
 
 def page() -> None:
-    st.caption(tr("reports_hint"))
     h = ready_household()
     if h is None:
         return

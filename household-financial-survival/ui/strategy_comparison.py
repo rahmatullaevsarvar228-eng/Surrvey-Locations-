@@ -45,8 +45,8 @@ def strategy_table(pair, tr) -> pd.DataFrame:
 
 def page() -> None:
     d = data()
-    st.markdown(f"**{tr(RESERVE_FIRST)}** — {tr('reserve_first_desc')}")
-    st.markdown(f"**{tr(DEBT_FIRST)}** — {tr('debt_first_desc')}")
+    st.markdown(f"**{tr(RESERVE_FIRST)}**: {tr('reserve_first_desc')}")
+    st.markdown(f"**{tr(DEBT_FIRST)}**: {tr('debt_first_desc')}")
 
     h = ready_household()
     if h is None:

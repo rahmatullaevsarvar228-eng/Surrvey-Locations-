@@ -1,13 +1,21 @@
 .block-container { padding-top: 2.2rem; max-width: 1180px; }
 #MainMenu, footer, [data-testid="stDeployButton"] { display: none; }
-h1 { font-size: 1.7rem !important; letter-spacing: -0.02em; }
-h2 { font-size: 1.25rem !important; }
-h3 { font-size: 1.05rem !important; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 8px; }
-.card { background: #fff; border: 1px solid #E2E8F0; border-radius: 14px; padding: 14px 16px; box-shadow: 0 1px 2px rgba(15, 23, 42, .05); }
+* { scrollbar-width: thin; scrollbar-color: #CBD5E1 transparent; }
+
+/* three text sizes: 0.8 small, 1.1 section, 1.5 page title and figures */
+h1 { font-size: 1.5rem !important; letter-spacing: -0.02em; }
+h2, h3 { font-size: 1.1rem !important; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 8px; }
+.card { background: #fff; border: 1px solid #E2E8F0; border-radius: 14px; padding: 14px 16px; }
 .card .label { color: #64748B; font-size: .8rem; display: flex; justify-content: space-between; gap: 8px; }
-.card .label span[title] { cursor: help; border: 1px solid #CBD5E1; border-radius: 50%; width: 16px; height: 16px; flex: none; text-align: center; line-height: 14px; font-size: .7rem; }
-.card .value { color: #0F172A; font-size: 1.35rem; font-weight: 650; margin-top: 4px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-.card .sub { color: #64748B; font-size: .78rem; }
+.card .label span[title] { cursor: help; border: 1px solid #CBD5E1; border-radius: 50%; width: 16px; height: 16px; flex: none; text-align: center; line-height: 14px; }
+.card .value { color: #0F172A; font-size: 1.5rem; font-weight: 650; margin-top: 4px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.card .sub { color: #64748B; font-size: .8rem; min-height: 1.2rem; }
 .card.bad .value { color: #BE123C; }
 .card.good .value { color: #0F766E; }
+
+/* an expense category stays on one line, on a phone too */
+[class*="st-key-expense_"] [data-testid="stHorizontalBlock"] { flex-wrap: nowrap; gap: .5rem; }
+[class*="st-key-expense_"] [data-testid="stColumn"] { min-width: 0 !important; }
+[class*="st-key-expense_"] [data-testid="stColumn"]:last-child { flex: 0 0 2.75rem; }
+[class*="st-key-expense_"] [data-testid^="stNumberInputStep"] { display: none; }

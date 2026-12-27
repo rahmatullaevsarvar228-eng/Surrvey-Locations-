@@ -69,7 +69,8 @@ def bound(widget, label: str, store: dict, field: str, key: str | None = None, *
 def money_input(label: str, store: dict, field: str, key: str | None = None, **kw):
     value = bound(st.number_input, label, store, field, key=key, min_value=0.0,
                   max_value=1e15, step=100_000.0, format="%.0f", **kw)
-    st.caption(f"{money(value or 0)} {tr('uzs')}")
+    # the line stays when empty, so the fields below do not jump while typing
+    st.caption(f"{money(value)} {tr('uzs')}" if value else "\u00a0")
     return value
 
 
