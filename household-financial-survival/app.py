@@ -79,7 +79,7 @@ class Payload(Strict):
     household: HouseholdIn
     shock: ShockIn = Field(default_factory=ShockIn)
     cash_buffer: float | None = Field(None, ge=0, le=1e15, allow_inf_nan=False)
-    lang: Literal["en", "ru"] = "en"
+    lang: Literal["en", "ru", "uz"] = "en"
 
 
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)

@@ -6,4 +6,4 @@ export const money = (v: number) => {
 };
 
 export const compact = (v: number, lang: Lang) =>
-  new Intl.NumberFormat(lang === "ru" ? "ru-RU" : "en-US", { notation: "compact", maximumFractionDigits: 1 }).format(v);
+  new Intl.NumberFormat({ en: "en-US", ru: "ru-RU", uz: "uz-Latn-UZ" }[lang], { notation: "compact", maximumFractionDigits: 1 }).format(v);

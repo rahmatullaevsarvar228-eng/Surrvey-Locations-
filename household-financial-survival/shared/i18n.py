@@ -1,7 +1,9 @@
-"""English and Russian interface texts. Each entry is (English, Russian)."""
+"""Interface texts. Each T entry is (English, Russian, Uzbek)."""
 from __future__ import annotations
 
-LANGUAGES = {"en": "English", "ru": "Русский"}
+from shared.i18n_uz import UZ
+
+LANGUAGES = {"en": "English", "ru": "Русский", "uz": "O‘zbekcha"}
 
 T: dict[str, tuple[str, str]] = {
     # navigation
@@ -314,6 +316,10 @@ T: dict[str, tuple[str, str]] = {
 }
 
 
+# Uzbek lives in its own file and is appended as the third column.
+T = {key: (*pair, UZ[key]) for key, pair in T.items()}
+
+
 def translate(lang: str, key: str, **kw) -> str:
-    text = T[key][1 if lang == "ru" else 0]
+    text = T[key][list(LANGUAGES).index(lang)]
     return text.format(**kw) if kw else text

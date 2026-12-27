@@ -57,7 +57,7 @@ export function SettingsPage() {
   return (
     <>
       <Panel title={t("language")} className="narrow">
-        <Segmented label={t("language")} value={lang} onChange={setLang} options={[{ value: "en", label: "English" }, { value: "ru", label: "Русский" }]} />
+        <Segmented label={t("language")} value={lang} onChange={setLang} options={[{ value: "en", label: "English" }, { value: "ru", label: "Русский" }, { value: "uz", label: "O‘zbek" }]} />
       </Panel>
       <Panel title={t("privacy")}>
         <ul className="insights">

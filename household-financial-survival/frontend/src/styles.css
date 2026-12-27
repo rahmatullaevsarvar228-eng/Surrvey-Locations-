@@ -35,7 +35,8 @@ nav a:hover { background: var(--navy-2); color: #fff; }
 nav a[aria-current] { background: var(--lime); color: var(--night); font-weight: 640; }
 .sidebar-foot { margin-top: auto; display: flex; flex-direction: column; gap: 10px; font-size: var(--small); color: #b9b0f0; }
 .sidebar-foot p { padding: 0 4px; }
-.sidebar .segmented { background: var(--navy-2); border-color: var(--navy-2); display: grid; grid-template-columns: 1fr 1fr; }
+.sidebar .segmented { background: var(--navy-2); border-color: var(--navy-2); display: flex; flex-wrap: nowrap; align-self: stretch; }
+.sidebar .segmented button { flex: 1 1 auto; padding-inline: 6px; }
 .sidebar .segmented button { color: var(--navy-text); }
 .sidebar .segmented button[aria-pressed="true"] { background: #fff; color: var(--night); }
 .sidebar .button.ghost { background: transparent; border-color: #5a48b8; color: var(--navy-text); justify-content: center; }

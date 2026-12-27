@@ -82,7 +82,7 @@ def test_oversized_request_is_rejected():
     assert client.post("/api/analyze", content=b"x" * 300_000).status_code == 413
 
 
-@pytest.mark.parametrize("lang", ["en", "ru"])
+@pytest.mark.parametrize("lang", ["en", "ru", "uz"])
 def test_exports(lang):
     payload = body(lang, loans=[LOAN])
     xlsx = client.post("/api/export/xlsx", json=payload)
@@ -129,8 +129,8 @@ def test_interface_is_built_and_served():
     assert client.get("/healthz").text == "ok"
 
 
-def test_every_text_has_two_languages():
-    assert all(en and ru for en, ru in T.values())
+def test_every_text_has_three_languages():
+    assert all(len(v) == 3 and all(v) for v in T.values())
 
 
 def test_interface_uses_only_known_texts():

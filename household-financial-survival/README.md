@@ -3,7 +3,7 @@
 A web app for household financial stress testing and debt planning (MVP): enter income,
 expenses, savings and loans, simulate 12 months under income and expense shocks, compare
 "Reserve First" with "Debt Repayment First", download Excel and PDF reports.
-English and Russian, currency UZS. No registration, database, external APIs or AI.
+English, Russian and Uzbek (Latin), currency UZS. No registration, database, external APIs or AI.
 
 > This application provides financial simulations based on user-provided information.
 > Results are estimates, not guarantees or professional financial advice. Always verify

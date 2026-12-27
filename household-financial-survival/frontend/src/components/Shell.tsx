@@ -83,7 +83,7 @@ export function Shell({ page, children }: { page: PageId; children: ReactNode })
           ))}
         </nav>
         <div className="sidebar-foot">
-          <Segmented label={t("language")} value={lang} onChange={setLang} options={[{ value: "en", label: "English" }, { value: "ru", label: "Русский" }]} />
+          <Segmented label={t("language")} value={lang} onChange={setLang} options={[{ value: "en", label: "English" }, { value: "ru", label: "Русский" }, { value: "uz", label: "O‘zbek" }]} />
           <ResetButton className="ghost" />
           <p>{t("privacy_notice")}</p>
         </div>

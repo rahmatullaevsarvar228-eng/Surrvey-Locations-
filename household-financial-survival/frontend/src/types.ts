@@ -1,4 +1,4 @@
-export type Lang = "en" | "ru";
+export type Lang = "en" | "ru" | "uz";
 
 export interface Expense { id: number; key: string; name: string | null; amount: number; essential: boolean }
 
