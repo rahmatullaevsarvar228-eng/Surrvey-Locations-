@@ -269,6 +269,10 @@ T: dict[str, tuple[str, str]] = {
     "ins_reached_protected": ("The reserve target is met in total, but only {v} of it is available: protected savings cannot cover a deficit.",
                               "Цель резерва достигнута по общей сумме, но доступно лишь {v}: защищённые накопления не покрывают дефицит."),
     "ins_reached": ("Your emergency reserve target is already reached.", "Целевой резерв уже достигнут."),
+    "warn_loan_once": ("Do not enter loan payments among expenses: they are taken from “Loans & Debt” and counted separately.",
+                       "Не вносите платёж по кредиту в расходы: он берётся из раздела «Кредиты и долги» и учитывается отдельно."),
+    "warn_loan_duplicate": ("Possible double counting. A loan payment must be entered only under “Loans & Debt”. Check these expenses:",
+                            "Возможен двойной учёт. Платёж по кредиту вносится только в разделе «Кредиты и долги». Проверьте расходы:"),
     "ins_prepay": ("Early repayment reduces total interest but also reduces available liquidity.",
                    "Досрочное погашение снижает проценты, но одновременно уменьшает ликвидность."),
     # charts

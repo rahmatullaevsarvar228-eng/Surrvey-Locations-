@@ -219,6 +219,8 @@ UZ = {
     "ins_not_reached": "Favqulodda zaxira maqsadiga hali erişilmagan.",
     "ins_reached_protected": "Zaxira maqsadi jami böyiça bajarilgan, lekin faqat {v} ni işlatsa böladi: daxlsiz jamğarma kamomadni qoplamaydi.",
     "ins_reached": "Favqulodda zaxira maqsadiga erişilgan.",
+    "warn_loan_once": "Kredit tölovini xarajatlarga kiritmang: u “Kredit va qarzlar” bölimidan olinadi va alohida hisoblanadi.",
+    "warn_loan_duplicate": "Ikki marta hisoblanişi mumkin. Kredit tölovi faqat “Kredit va qarzlar” bölimiga kiritiladi. Quyidagi xarajatlarni tekşiring:",
     "ins_prepay": "Muddatidan oldin tölaş jami foizni kamaytiradi, lekin qöldagi pulni ham kamaytiradi.",
     "ch_cash": "Işlatsa böladigan jamğarma dinamikasi",
     "ch_income": "Daromad hamda xarajat va kredit tölovlari",

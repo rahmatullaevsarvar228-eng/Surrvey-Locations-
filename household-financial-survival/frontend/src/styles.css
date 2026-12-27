@@ -211,7 +211,7 @@ details .hint { margin-top: 12px; }
 /* states */
 .alert { display: flex; gap: 12px; align-items: flex-start; border-radius: var(--r-s); padding: 14px 16px; }
 .alert > svg { flex: none; margin-top: 2px; }
-.alert > div { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.alert > div { min-width: 0; overflow-wrap: anywhere; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
 .alert.error { background: var(--bad-soft); color: var(--bad); }
 .alert.warning { background: var(--warn-soft); color: var(--warn); }
 .alert.info { background: var(--accent-soft); color: var(--accent-dark); }

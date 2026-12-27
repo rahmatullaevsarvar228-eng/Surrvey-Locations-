@@ -1,6 +1,7 @@
 import { Plus, Trash2 } from "lucide-react";
-import { AmountInput, Field, Meter, Panel, Stat, Stepper, Switch } from "../components/ui";
+import { Alert, AmountInput, Field, Meter, Panel, Stat, Stepper, Switch } from "../components/ui";
 import { money } from "../format";
+import { possibleLoanExpenses } from "../loanCheck";
 import { newId, useStore } from "../state";
 import type { Expense } from "../types";
 import { Budget } from "./Dashboard";
@@ -12,6 +13,15 @@ export function Profile() {
       <Field label={t("members")}>{(id) => <Stepper id={id} value={data.members} min={1} max={50} onChange={(members) => patch({ members })} />}</Field>
     </Panel>
   );
+}
+
+/** Loan payments are entered on the loans page; the same payment among expenses is counted twice. */
+function LoanPaymentWarning() {
+  const { t, data } = useStore();
+  const suspects = possibleLoanExpenses(data.expenses, data.loans, (e) => e.name ?? t(e.key));
+  if (!suspects.length) return <Alert kind="info">{t("warn_loan_once")}</Alert>;
+  const names = suspects.map((e) => (e.name ?? t(e.key)).trim() || money(e.amount));
+  return <Alert kind="warning">{t("warn_loan_duplicate")} {names.join(", ")}</Alert>;
 }
 
 function ExpenseList({ essential }: { essential: boolean }) {
@@ -54,6 +64,7 @@ export function Income() {
           </div>
           <Switch label={t("include_irregular")} checked={data.include_irregular} onChange={(include_irregular) => patch({ include_irregular })} />
         </Panel>
+        <LoanPaymentWarning />
         <ExpenseList essential />
         <ExpenseList essential={false} />
       </div>
