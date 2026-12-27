@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from shared.i18n_uz import UZ
 
-LANGUAGES = {"en": "English", "ru": "Русский", "uz": "O‘zbekcha"}
+LANGUAGES = {"en": "English", "ru": "Русский", "uz": "Özbekça"}
 
 T: dict[str, tuple[str, str]] = {
     # navigation
