@@ -81,7 +81,7 @@ export function Dashboard() {
         const metric = (key: "cash_end" | "min_cash" | "total_deficit" | "remaining_debt") => ({ label: t(key), values: results.scenarios.map((s) => s.summary[key]) });
         return (
           <>
-            <Panel title={t("runway")} flush
+            <Panel title={t("runway")} flush className="hero"
               action={<ul className="legend key"><li><span className="swatch ok" />{t("runway_key_ok")}</li><li><span className="swatch bad" />{t("runway_key_short")}</li></ul>}>
               {results.scenarios.map((s, i) => <Runway key={s.code} scenario={s} name={names[i]} />)}
             </Panel>
