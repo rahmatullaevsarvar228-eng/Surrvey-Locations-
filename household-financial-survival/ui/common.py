@@ -49,6 +49,21 @@ def init_state() -> None:
     }
 
 
+def go_to(page: str) -> None:
+    st.session_state.w_page = page
+
+
+def table(header: list[str], rows: list[list[str]]) -> None:
+    """A light comparison table: first column sticks when scrolled sideways."""
+    def row(cells, tag):
+        return "<tr>" + "".join(f"<{tag}>{html.escape(str(c))}</{tag}>"
+                                for c in cells) + "</tr>"
+
+    body = "".join(row(r, "td") for r in rows)
+    st.markdown(f'<div class="tbl"><table><thead>{row(header, "th")}</thead>'
+                f"<tbody>{body}</tbody></table></div>", unsafe_allow_html=True)
+
+
 def tr(key: str, **kw) -> str:
     return translate(st.session_state.get("lang", "en"), key, **kw)
 
@@ -149,7 +164,10 @@ def ready_household() -> Household | None:
         return None
     if not (h.main_income or h.additional_income or h.other_income
             or any(e.amount for e in h.expenses) or h.loans):
-        st.info(tr("need_data"))
+        with st.container(border=True, key="panel_empty"):
+            st.markdown(tr("need_data"))
+            st.button(tr("enter_data"), type="primary", key="enter_data",
+                      on_click=go_to, args=("nav_income",))
         return None
     return h
 

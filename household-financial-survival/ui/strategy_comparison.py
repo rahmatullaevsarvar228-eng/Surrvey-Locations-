@@ -1,7 +1,6 @@
 """Reserve First versus Debt Repayment First."""
 from __future__ import annotations
 
-import pandas as pd
 import streamlit as st
 
 from core.simulation import DEBT_FIRST, RESERVE_FIRST
@@ -9,7 +8,7 @@ from core.strategies import compare_strategies, default_cash_buffer
 
 from . import charts
 from .common import (bound, cash_buffer, data, money_input, ready_household, shock,
-                     tr)
+                     table, tr)
 from .dashboard import plot
 from .formatting import display, money, percent, strategy_rows
 
@@ -34,13 +33,11 @@ def tradeoffs(outcomes, tr) -> list[str]:
     return out
 
 
-def strategy_table(pair, tr) -> pd.DataFrame:
+def strategy_table(pair, tr) -> None:
     a, b = pair
     rows_a, rows_b = strategy_rows(a, tr), strategy_rows(b, tr)
-    return pd.DataFrame({
-        tr("metric"): [label for label, _ in rows_a],
-        tr(RESERVE_FIRST): [display(v) for _, v in rows_a],
-        tr(DEBT_FIRST): [display(v) for _, v in rows_b]})
+    table([tr("metric"), tr(RESERVE_FIRST), tr(DEBT_FIRST)],
+          [[x[0], display(x[1]), display(y[1])] for x, y in zip(rows_a, rows_b)])
 
 
 def page() -> None:
@@ -64,16 +61,12 @@ def page() -> None:
     for tab, code in zip(tabs, "ABC"):
         pair = [o for o in outcomes if o.scenario_code == code]
         with tab:
-            st.dataframe(strategy_table(pair, tr), hide_index=True, width="stretch",
-                         height="content")
-            st.plotly_chart(charts.strategy_cash(pair, tr), width="stretch",
-                            theme=None, key=f"cash_{code}")
+            strategy_table(pair, tr)
+            plot(charts.strategy_cash(pair, tr), f"cash_{code}")
             if h.loans:
                 for o in pair:
-                    st.markdown(f"**{tr(o.strategy)}**")
-                    st.plotly_chart(charts.debt_balance(h, o.result, tr),
-                                    width="stretch", theme=None,
-                                    key=f"debt_{code}_{o.strategy}")
+                    st.subheader(tr(o.strategy))
+                    plot(charts.debt_balance(h, o.result, tr), f"debt_{code}_{o.strategy}")
 
     st.subheader(tr("tradeoffs"))
     for line in tradeoffs(outcomes, tr):

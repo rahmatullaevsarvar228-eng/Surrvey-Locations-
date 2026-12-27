@@ -33,6 +33,11 @@ def go(at, page):
     return at
 
 
+def html_of(at):
+    """Verdicts, cards and comparison tables, without the style sheet."""
+    return " ".join(m.value for m in at.markdown if not m.value.startswith("<style>"))
+
+
 def fill(at):
     go(at, "nav_income")
     at.number_input(key="w_main_income").set_value(10 * M).run()
@@ -71,7 +76,7 @@ def test_user_flow_keeps_data_between_pages():
     assert d["main_income"] == 10 * M and d["available_savings"] == 20 * M
     go(at, "nav_dashboard")
     assert not at.error
-    assert len(at.dataframe) == 1
+    assert "<table>" in html_of(at)
 
 
 def test_warning_needs_confirmation():
@@ -113,9 +118,9 @@ def test_shock_sliders_recalculate():
     go(at, "nav_loans")
     at.button(key=f"use_{at.session_state.data['loans'][0]['id']}").click().run()
     go(at, "nav_stress")
-    before = at.dataframe[0].value.iloc[:, 2].tolist()
+    before = html_of(at)
     at.slider(key="w_income_drop_pct").set_value(60.0).run()
-    assert at.dataframe[0].value.iloc[:, 2].tolist() != before
+    assert html_of(at) != before
     go(at, "nav_dashboard")
     go(at, "nav_stress")
     assert at.slider(key="w_income_drop_pct").value == 60.0

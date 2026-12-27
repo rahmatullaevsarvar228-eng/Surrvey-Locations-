@@ -1,4 +1,8 @@
 # Read by Streamlit from the folder of app.py, locally and in the cloud.
+[server]
+# serves the Inter font from static/, so nothing is loaded from third parties
+enableStaticServing = true
+
 [browser]
 gatherUsageStats = false
 
@@ -9,7 +13,30 @@ showErrorDetails = "none"
 
 [theme]
 base = "light"
-primaryColor = "#0F766E"
-backgroundColor = "#F8FAFC"
-secondaryBackgroundColor = "#EEF2F6"
-textColor = "#1E293B"
+primaryColor = "#1D5FD1"
+backgroundColor = "#F5F7FA"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#101828"
+borderColor = "#E4E7EC"
+showWidgetBorder = true
+baseRadius = "0.5rem"
+font = "Inter, sans-serif"
+
+[[theme.fontFaces]]
+family = "Inter"
+url = "app/static/inter-latin.woff2"
+weight = "100 900"
+unicodeRange = "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+2000-206F, U+20AC, U+2122, U+2212"
+
+[[theme.fontFaces]]
+family = "Inter"
+url = "app/static/inter-cyrillic.woff2"
+weight = "100 900"
+unicodeRange = "U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116"
+
+[theme.sidebar]
+backgroundColor = "#0B1F33"
+secondaryBackgroundColor = "#16314D"
+textColor = "#E6EDF5"
+primaryColor = "#2E7BEA"
+borderColor = "#27486B"

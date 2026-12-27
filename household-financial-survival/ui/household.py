@@ -11,6 +11,7 @@ from core.models import HORIZON_MONTHS
 from . import charts
 from .common import (bound, cards, category_name, confirmation_signature, data,
                      household, is_confirmed, issue_text, money_input, new_id, tr)
+from .dashboard import plot
 from .formatting import loan_name, money, percent
 
 
@@ -23,44 +24,45 @@ def profile_page() -> None:
 def income_page() -> None:
     d = data()
     st.subheader(tr("income"))
-    # one row per pair, so the order stays the same when columns stack on a phone
-    for pair in [("main_income", "additional_income"),
-                 ("other_income", "irregular_income")]:
-        for column, field in zip(st.columns(2), pair):
-            with column:
-                money_input(tr(field), d, field)
-    bound(st.checkbox, tr("include_irregular"), d, "include_irregular")
+    with st.container(border=True, key="panel_income"):
+        # one row per pair, so the order stays the same when columns stack on a phone
+        for pair in [("main_income", "additional_income"),
+                     ("other_income", "irregular_income")]:
+            for column, field in zip(st.columns(2), pair):
+                with column:
+                    money_input(tr(field), d, field)
+        bound(st.checkbox, tr("include_irregular"), d, "include_irregular")
 
     st.subheader(tr("expenses"))
     for essential, title in [(True, "essential"), (False, "discretionary")]:
-        st.markdown(f"**{tr(title)}**")
-        for row in [e for e in d["expenses"] if e["essential"] == essential]:
-            with st.container(key=f"expense_{row['id']}"):
-                name_col, amount_col, del_col = st.columns(
-                    [5, 4, 1], vertical_alignment="center")
-                # an untouched default category follows the interface language
-                suffix = st.session_state.lang if row["name"] is None else "own"
-                key = f"w_name_{row['id']}_{suffix}"
-                if key not in st.session_state:
-                    st.session_state[key] = category_name(row)
-                name_col.text_input(tr("category"), key=key, label_visibility="collapsed",
-                                    on_change=_rename, args=(row, key))
-                with amount_col:
-                    bound(st.number_input, tr("amount"), row, "amount",
-                          key=f"w_amount_{row['id']}", min_value=0.0, max_value=1e15,
-                          step=100_000.0, format="%.0f", label_visibility="collapsed")
-                if del_col.button("", key=f"del_{row['id']}", icon=":material/delete:",
-                                  help=tr("delete_category"), width="stretch"):
-                    d["expenses"].remove(row)
-                    st.rerun()
-        if st.button(f"+ {tr('add_category')}", key=f"add_{title}"):
-            d["expenses"].append({"id": new_id(), "key": "new_category",
-                                  "name": None, "amount": 0.0,
-                                  "essential": essential})
-            st.rerun()
+        with st.container(border=True, key=f"panel_{title}"):
+            st.markdown(f"**{tr(title)}**")
+            for row in [e for e in d["expenses"] if e["essential"] == essential]:
+                with st.container(key=f"expense_{row['id']}"):
+                    name_col, amount_col, del_col = st.columns(
+                        [5, 4, 1], vertical_alignment="center")
+                    # an untouched default category follows the interface language
+                    suffix = st.session_state.lang if row["name"] is None else "own"
+                    key = f"w_name_{row['id']}_{suffix}"
+                    if key not in st.session_state:
+                        st.session_state[key] = category_name(row)
+                    name_col.text_input(tr("category"), key=key, label_visibility="collapsed",
+                                        on_change=_rename, args=(row, key))
+                    with amount_col:
+                        bound(st.number_input, tr("amount"), row, "amount",
+                              key=f"w_amount_{row['id']}", min_value=0.0, max_value=1e15,
+                              step=100_000.0, format="%.0f", label_visibility="collapsed")
+                    if del_col.button("", key=f"del_{row['id']}", icon=":material/delete:",
+                                      help=tr("delete_category"), width="stretch"):
+                        d["expenses"].remove(row)
+                        st.rerun()
+            if st.button(f"+ {tr('add_category')}", key=f"add_{title}"):
+                d["expenses"].append({"id": new_id(), "key": "new_category",
+                                      "name": None, "amount": 0.0,
+                                      "essential": essential})
+                st.rerun()
 
     h = household()
-    st.divider()
     cards([
         (tr("total_income"), money(calc.total_income(h)), "", tr("uzs"), ""),
         (tr("total_essential"), money(calc.essential_expenses(h)), "", tr("uzs"), ""),
@@ -72,15 +74,16 @@ def income_page() -> None:
 
 def savings_page() -> None:
     d = data()
-    a, b = st.columns(2)
-    with a:
-        money_input(tr("available_savings"), d, "available_savings",
-                    help=tr("available_help"))
-    with b:
-        money_input(tr("protected_savings"), d, "protected_savings",
-                    help=tr("protected_help"))
-    bound(st.number_input, tr("reserve_months"), d, "reserve_months",
-          min_value=1.0, max_value=36.0, step=1.0, format="%.0f")
+    with st.container(border=True, key="panel_savings"):
+        a, b = st.columns(2)
+        with a:
+            money_input(tr("available_savings"), d, "available_savings",
+                        help=tr("available_help"))
+        with b:
+            money_input(tr("protected_savings"), d, "protected_savings",
+                        help=tr("protected_help"))
+        bound(st.number_input, tr("reserve_months"), d, "reserve_months",
+              min_value=1.0, max_value=36.0, step=1.0, format="%.0f")
 
     h = household()
     target = calc.reserve_target(h)
@@ -199,7 +202,7 @@ def loans_page() -> None:
     st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
 
     h.loans = [l for _, l in valid]
-    st.plotly_chart(charts.full_schedule(h, tr), width="stretch", theme=None)
+    plot(charts.full_schedule(h, tr), "schedule")
 
     name = st.selectbox(tr("schedule"), list(schedules), key="w_schedule")
     st.dataframe(pd.DataFrame([{

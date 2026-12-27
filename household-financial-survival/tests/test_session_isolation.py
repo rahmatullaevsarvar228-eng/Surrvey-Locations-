@@ -38,7 +38,8 @@ def enter_income(at, value):
 
 
 def screen(at):
-    return " ".join(m.value for m in at.markdown)
+    return " ".join(m.value for m in at.markdown
+                    if not m.value.startswith("<style>"))
 
 
 def test_two_sessions_never_see_each_other():
@@ -69,7 +70,7 @@ def test_reset_clears_one_session_only():
     assert d["main_income"] == 0 and d["loans"] == []
     assert d["shock"] == dict(ShockParams().__dict__)
     go(a, "nav_dashboard")
-    assert not a.dataframe  # no old results, only the "enter data" hint
+    assert "<table>" not in screen(a)  # no old results, only the "enter data" hint
     assert "10 000 000" not in screen(a)
     go(a, "nav_income")
     assert a.number_input(key="w_main_income").value == 0
