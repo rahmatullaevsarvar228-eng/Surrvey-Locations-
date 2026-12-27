@@ -1,23 +1,16 @@
 """Household Financial Survival. Run with: streamlit run app.py"""
+import logging
 from pathlib import Path
 
 import streamlit as st
 
-from ui import dashboard, household, reports, strategy_comparison, stress_testing
+from ui import (dashboard, household, reports, settings, strategy_comparison,
+                stress_testing)
 from ui.common import init_state, tr
 from ui.i18n import LANGUAGES, translate
 
 st.set_page_config(page_title="Household Financial Survival", page_icon=":material/savings:",
                    layout="wide")
-
-
-def settings_page() -> None:
-    sure = st.checkbox(tr("clear_confirm"), key="w_clear")
-    if st.button(tr("clear_all"), disabled=not sure):
-        lang = st.session_state.lang
-        st.session_state.clear()
-        st.session_state.lang = lang
-        st.rerun()
 
 
 PAGES = {
@@ -29,7 +22,7 @@ PAGES = {
     "nav_stress": stress_testing.page,
     "nav_strategy": strategy_comparison.page,
     "nav_reports": reports.page,
-    "nav_settings": settings_page,
+    "nav_settings": settings.page,
 }
 
 
@@ -49,10 +42,16 @@ def main() -> None:
         page = st.radio("Navigation", list(PAGES), key="w_page",
                         format_func=lambda key: translate(lang, key),
                         label_visibility="collapsed")
-        st.caption(tr("local_only"))
+        settings.reset_control()
+        st.caption(tr("privacy_notice"))
 
     st.title(tr(page))
-    PAGES[page]()
+    try:
+        PAGES[page]()
+    except Exception as error:  # messages and tracebacks may contain user data
+        logging.getLogger(__name__).error("Page %s failed: %s", page,
+                                          type(error).__name__)
+        st.error(tr("page_error"))
     st.divider()
     st.caption(tr("disclaimer"))
 

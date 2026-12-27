@@ -16,12 +16,8 @@ from .formatting import loan_name, money, percent
 
 def profile_page() -> None:
     d = data()
-    a, b = st.columns(2)
-    with a:
-        bound(st.text_input, tr("household_name"), d, "household_name")
-    with b:
-        bound(st.number_input, tr("members"), d, "members", min_value=1,
-              max_value=30, step=1)
+    bound(st.number_input, tr("members"), d, "members", min_value=1,
+          max_value=30, step=1)
 
 
 def income_page() -> None:

@@ -1,13 +1,11 @@
+# Read by Streamlit from the folder of app.py, locally and in the cloud.
 [browser]
-# no usage statistics are sent anywhere
 gatherUsageStats = false
-
-[server]
-# reachable from this computer only
-address = "localhost"
 
 [client]
 toolbarMode = "minimal"
+# tracebacks can contain user input: never show them in the browser
+showErrorDetails = "none"
 
 [theme]
 base = "light"

@@ -6,7 +6,6 @@ in plain objects in st.session_state and widgets only edit them.
 from __future__ import annotations
 
 import html
-from itertools import count
 
 import streamlit as st
 
@@ -16,18 +15,19 @@ from core.models import Household, ShockParams
 from .formatting import loan_name, money
 from .i18n import translate
 
-DEFAULT_CATEGORIES = [
+DEFAULT_CATEGORIES = (
     ("cat_housing", True), ("cat_utilities", True), ("cat_food", True),
     ("cat_transport", True), ("cat_health", True), ("cat_education", True),
     ("cat_other_essential", True), ("cat_entertainment", False),
     ("cat_restaurants", False), ("cat_shopping", False), ("cat_travel", False),
     ("cat_other_discretionary", False),
-]
-_ids = count(1)
+)
 
 
 def new_id() -> int:
-    return next(st.session_state.setdefault("ids", _ids))
+    """Widget ids are numbered per session: nothing is shared between users."""
+    st.session_state.ids = st.session_state.get("ids", 0) + 1
+    return st.session_state.ids
 
 
 def init_state() -> None:
@@ -36,7 +36,7 @@ def init_state() -> None:
     if "data" in ss:
         return
     ss.data = {
-        "household_name": "", "members": 1,
+        "members": 1,
         "main_income": 0.0, "additional_income": 0.0, "other_income": 0.0,
         "irregular_income": 0.0, "include_irregular": False,
         "expenses": [{"id": new_id(), "key": key, "name": None, "amount": 0.0,

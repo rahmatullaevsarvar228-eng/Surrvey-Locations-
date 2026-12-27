@@ -18,10 +18,7 @@ T: dict[str, tuple[str, str]] = {
     "disclaimer": (
         "This application provides financial simulations based on user-provided information. Results are estimates, not guarantees or professional financial advice. Always verify loan terms and repayment conditions with your lender.",
         "Приложение строит финансовые модели на основе введённых вами данных. Результаты являются оценками, а не гарантиями и не профессиональной финансовой консультацией. Всегда проверяйте условия кредита и досрочного погашения у кредитора."),
-    "local_only": ("Reloading the page clears your data.",
-                   "Перезагрузка страницы стирает данные."),
     # profile
-    "household_name": ("Household name (optional)", "Название домохозяйства (необязательно)"),
     "members": ("Number of household members", "Число членов семьи"),
     # income & expenses
     "income": ("Monthly income", "Ежемесячный доход"),
@@ -268,9 +265,23 @@ T: dict[str, tuple[str, str]] = {
     "summary": ("Summary", "Итоги"),
     "sheet_scenario": ("Scenario", "Сценарий"),
     # settings
+    "privacy_notice": ("Calculations run on the server. The app does not save your data.",
+                       "Расчёты выполняются на сервере. Приложение не сохраняет ваши данные."),
+    "privacy": ("Privacy", "Конфиденциальность"),
+    "privacy_cloud": ("What you enter is sent to the server running this app and processed there.",
+                      "Введённые данные передаются на сервер с приложением и обрабатываются там."),
+    "privacy_storage": ("The app has no database and writes no files with your data. Data lives in the server memory for your session only; reloading the page starts an empty one.",
+                        "У приложения нет базы данных, и оно не пишет файлы с вашими данными. Данные находятся в памяти сервера только в рамках вашей сессии; перезагрузка страницы начинает пустую."),
+    "privacy_limits": ("Closing the tab does not guarantee that every trace is erased at once: memory is released by the server, and the hosting provider keeps its own technical logs.",
+                       "Закрытие вкладки не гарантирует мгновенного удаления всех следов: память освобождает сервер, а хостинг ведёт собственные технические журналы."),
+    "privacy_reset": ("Reset All Data in the sidebar clears everything entered in this session.",
+                      "Кнопка «Сбросить все данные» в боковой панели очищает всё введённое в этой сессии."),
+    "reset_all": ("Reset All Data", "Сбросить все данные"),
+    "reset_question": ("Delete everything you entered?", "Удалить всё введённое?"),
+    "reset_confirm": ("Delete data", "Удалить данные"),
+    "page_error": ("This page could not be calculated. Check the values you entered or reset the data.",
+                   "Не удалось рассчитать эту страницу. Проверьте введённые значения или сбросьте данные."),
     "language": ("Language", "Язык"),
-    "clear_all": ("Clear all data", "Очистить все данные"),
-    "clear_confirm": ("Yes, delete everything I entered", "Да, удалить всё введённое"),
 }
 
 

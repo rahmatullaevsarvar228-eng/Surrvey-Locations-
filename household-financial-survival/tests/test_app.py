@@ -28,6 +28,8 @@ def go(at, page):
     at.session_state["w_page"] = page
     at.run()
     assert not at.exception, at.exception
+    failed = {translate(lang, "page_error") for lang in ("en", "ru")}
+    assert not failed & {e.value for e in at.error}
     return at
 
 
@@ -124,7 +126,7 @@ def test_exports(lang):
     h = household(essential=6 * M, available=20 * M, protected=M,
                   loans=[loan(name='=1+1 <b>&"Ипотека"')])
     tr = lambda key, **kw: translate(lang, key, **kw)  # noqa: E731
-    args = (h, ShockParams(), 7 * M, tr, {"household_name": "<Test & Co>", "members": 3})
+    args = (h, ShockParams(), 7 * M, tr, {"members": 3})
     wb = load_workbook(BytesIO(build_excel(*args)))
     assert wb.sheetnames == SHEETS
     cell = wb["Loans"]["A2"]

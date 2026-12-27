@@ -1,49 +1,116 @@
 # Household Financial Survival
 
-A local web app for household financial stress testing and debt planning (MVP).
-Interface: English and Russian. Currency: UZS. No accounts, no external APIs, no AI/ML in
-the calculations; financial data is not sent anywhere.
+A web app for household financial stress testing and debt planning (MVP): enter income,
+expenses, savings and loans, simulate 12 months under income and expense shocks, compare
+"Reserve First" with "Debt Repayment First", download Excel and PDF reports.
+English and Russian, currency UZS. No registration, database, external APIs or AI.
 
 > This application provides financial simulations based on user-provided information.
 > Results are estimates, not guarantees or professional financial advice. Always verify
 > loan terms and repayment conditions with your lender.
 
-## Запуск на Windows
+## Технологии
 
-1. Установите Python 3.11 или новее с [python.org](https://www.python.org/downloads/)
-   (при установке отметьте **Add python.exe to PATH**).
-2. Скачайте репозиторий и откройте PowerShell в папке `household-financial-survival`.
-3. Выполните по очереди:
+Python 3.11+, Streamlit, Pandas, NumPy, Plotly, OpenPyXL, ReportLab, Pytest.
+Версии закреплены в `requirements.txt`; тесты пройдены на Python 3.11, 3.12 и 3.13.
+
+## Локальная установка и запуск
+
+Все команды выполняются в папке `household-financial-survival`. Windows (PowerShell):
 
 ```powershell
 py -m venv .venv
 ```
 
 ```powershell
-.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\Activate.ps1
 ```
 
 ```powershell
-.venv\Scripts\python -m streamlit run app.py
+pip install -r requirements.txt
 ```
 
-Браузер откроется на `http://localhost:8501`. Остановить: `Ctrl+C`.
-Запускайте из этой папки, чтобы применились настройки `.streamlit/config.toml`
-(только localhost, телеметрия выключена).
+```powershell
+streamlit run app.py
+```
 
-На Linux/macOS: `pip install -r requirements.txt`, затем `streamlit run app.py`.
+Если PowerShell запрещает активацию, вызывайте `.venv\Scripts\python -m streamlit run app.py`.
+На Linux/macOS активация: `source .venv/bin/activate`.
+
+Приложение откроется на `http://localhost:8501`. Чтобы оно не было видно другим
+компьютерам в вашей сети, добавьте `--server.address localhost`.
 
 ## Тесты
 
-```powershell
-.venv\Scripts\python -m pytest -q
+```bash
+pytest -q
 ```
+
+## GitHub
+
+Код уже лежит в репозитории, приложение в подпапке `household-financial-survival/`.
+Для нового репозитория скопируйте содержимое этой папки в его корень:
+
+```bash
+git init -b main
+```
+
+```bash
+git add .
+```
+
+```bash
+git commit -m "Household Financial Survival"
+```
+
+```bash
+git remote add origin https://github.com/<user>/<repository>.git
+```
+
+```bash
+git push -u origin main
+```
+
+## Развёртывание в Streamlit Community Cloud
+
+1. Откройте [share.streamlit.io](https://share.streamlit.io) и войдите через GitHub.
+2. Нажмите **Create app** и выберите развёртывание из GitHub-репозитория.
+3. Укажите репозиторий и ветку.
+4. **Main file path:** `household-financial-survival/app.py`
+   (в отдельном репозитории просто `app.py`).
+5. В **Advanced settings** выберите Python 3.11 или 3.12. Secrets оставьте пустыми.
+6. Нажмите **Deploy**. Приложение получит HTTPS-адрес вида `https://<имя>.streamlit.app`.
+7. Если репозиторий приватный, в настройках приложения (**Sharing**) откройте доступ всем,
+   иначе по ссылке его увидят только приглашённые.
+
+Названия кнопок на сайте могут отличаться: эти шаги не проверялись реальным развёртыванием.
+
+После развёртывания проверьте: сайт открывается по ссылке на компьютере и телефоне; в двух
+разных браузерах данные не пересекаются; **Reset All Data** очищает поля; Excel и PDF
+скачиваются.
+
+## Данные и конфиденциальность
+
+- Расчёты выполняются на сервере: введённые числа передаются туда по HTTPS
+  (его обеспечивает хостинг).
+- Базы данных нет. Приложение не пишет на диск сервера файлы с данными пользователя;
+  Excel и PDF собираются в памяти (`io.BytesIO`), включая листы Excel.
+- Данные хранятся в `st.session_state`, то есть отдельно для каждой сессии. Общего кэша
+  и изменяемых переменных уровня модуля с данными пользователя нет.
+- В логи при ошибке попадают только название страницы и тип исключения. Трассировки в
+  браузере отключены.
+- Телеметрия Streamlit выключена (`gatherUsageStats = false`), внешних запросов из
+  браузера при локальной проверке не было.
+- **Что не гарантируется:** после закрытия вкладки сервер освобождает память не
+  мгновенно, а хостинг может вести свои технические журналы и аналитику посещений.
+  Приложение этим не управляет.
+
+Это проверяют `tests/test_session_isolation.py`.
 
 ## Как пользоваться
 
 Income & Expenses → Savings & Reserves → Loans & Debt → Dashboard / Stress Testing →
-Strategy Comparison → Reports & Export. Данные живут только в открытой вкладке:
-**перезагрузка страницы их очищает**, поэтому результаты сохраняйте через Excel/PDF.
+Strategy Comparison → Reports & Export.
 
 ## Проверка эталонных примеров (tests/test_simulation.py)
 
@@ -103,19 +170,25 @@ Strategy Comparison → Reports & Export. Данные живут только �
   закрывается тем же платежом.
 - Дата следующего платежа справочная: месяцы считаются от текущего.
 
-## Не реализовано
+## Известные ограничения
 
-Дифференцированный график, сохранение профиля между сессиями (SQLite), а также всё из
-раздела 16 ТЗ. Переведены все тексты самого приложения; встроенные элементы Streamlit
-(календарь, меню таблиц) остаются на английском.
+- Перезагрузка страницы, обрыв соединения или перезапуск сервера стирают введённые
+  данные. Сохранения профилей нет намеренно.
+- Приложение на бесплатном хостинге засыпает без посетителей; первый запуск после этого
+  дольше обычного.
+- Только аннуитетный график; дифференцированный не реализован.
+- Встроенные элементы Streamlit (календарь, меню таблиц) остаются на английском.
+- На телефоне широкие таблицы прокручиваются вбок.
+- Нагрузка при большом числе одновременных пользователей не проверялась.
 
 ## Структура
 
 ```text
-app.py            навигация и настройки
+app.py            навигация, обработка ошибок
 core/             расчёты без зависимости от Streamlit
-ui/               экраны, графики, переводы
-reports/          Excel (7 листов) и PDF
-tests/            расчёты, интерфейс (headless), экспорт
+ui/               экраны, состояние сессии, графики, переводы, сброс данных
+reports/          Excel (7 листов) и PDF в памяти
+tests/            расчёты, интерфейс, экспорт, изоляция сессий
 assets/           стили и шрифт DejaVu для PDF (лицензия рядом)
+.streamlit/       настройки
 ```

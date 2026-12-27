@@ -108,8 +108,6 @@ def build_pdf(h, shock, cash_buffer, tr, profile: dict) -> bytes:
     results = run_scenarios(h, shock)
     outcomes = compare_strategies(h, shock, cash_buffer)
     story = [_p(tr("report_title"), H1)]
-    if profile.get("household_name"):
-        story.append(_p(profile["household_name"]))
     story += [Spacer(1, 6), _p(tr("disclaimer"), CELL), _p(tr("inputs"), H2)]
 
     pair = [tr("metric"), tr("value")]

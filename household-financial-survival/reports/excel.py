@@ -2,10 +2,14 @@
 from __future__ import annotations
 
 from io import BytesIO
+from zipfile import ZIP_DEFLATED, ZipFile
 
 from openpyxl import Workbook
+from openpyxl.drawing.spreadsheet_drawing import SpreadsheetDrawing
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
+from openpyxl.worksheet._writer import WorksheetWriter
+from openpyxl.writer.excel import ExcelWriter
 
 from core import calculations as calc
 from core.debt import amortize
@@ -16,6 +20,22 @@ from ui.formatting import (insights, loan_name, month_rows, scenario_description
 
 SHEETS = ["Household Profile", "Income & Expenses", "Loans", "Monthly Simulation",
           "Scenario Comparison", "Strategy Comparison", "Summary"]
+
+
+class _InMemoryWriter(ExcelWriter):
+    """openpyxl normally spools each sheet to a temporary file on disk.
+
+    User data must not reach the server's disk, so sheets are built in memory.
+    """
+
+    def write_worksheet(self, ws):
+        ws._drawing = SpreadsheetDrawing()
+        out = BytesIO()
+        writer = WorksheetWriter(ws, out=out)
+        writer.write()
+        ws._rels = writer._rels
+        self._archive.writestr(ws.path[1:], out.getvalue())
+        self.manifest.append(ws)
 
 
 def _write(ws, header, rows):
@@ -48,7 +68,6 @@ def build_excel(h, shock, cash_buffer, tr, profile: dict) -> bytes:
     target = calc.reserve_target(h)
 
     _write(ws["Household Profile"], pair, [
-        [tr("household_name"), profile.get("household_name", "")],
         [tr("members"), profile.get("members", 1)],
         [tr("available_savings"), h.available_savings],
         [tr("protected_savings"), h.protected_savings],
@@ -121,5 +140,6 @@ def build_excel(h, shock, cash_buffer, tr, profile: dict) -> bytes:
     _write(ws["Summary"], pair, rows)
 
     buffer = BytesIO()
-    wb.save(buffer)
+    archive = ZipFile(buffer, "w", ZIP_DEFLATED, allowZip64=True)
+    _InMemoryWriter(wb, archive).save()
     return buffer.getvalue()
